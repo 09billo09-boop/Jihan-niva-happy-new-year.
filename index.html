@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#160b12">
+  <title>Jihan &amp; Niva | New Year 2027 Surprise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="fireworks" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <main>
+    <section class="password-screen" id="passwordScreen">
+      <div class="password-card">
+        <div class="eyebrow">A PRIVATE LITTLE WORLD</div>
+        <div class="gift-icon" aria-hidden="true">♡</div>
+        <h1>Only for <em>Niva</em></h1>
+        <p>Enter our special date to unlock your surprise.</p>
+        <form id="passwordForm">
+          <label class="sr-only" for="secretPassword">Secret password</label>
+          <input id="secretPassword" type="password" placeholder="Enter secret password" autocomplete="off" required>
+          <button class="button button-gold" type="submit">Unlock my surprise <span>♥</span></button>
+          <p class="password-error" id="passwordError" aria-live="polite"></p>
+        </form>
+        <div class="tiny-note">A little surprise from Jihan, with love</div>
+      </div>
+    </section>
+
+    <section class="intro-screen" id="introScreen">
+      <div class="intro-card">
+        <div class="eyebrow">A NEW YEAR • A NEW MEMORY</div>
+        <div class="gift-icon" aria-hidden="true">✧</div>
+        <h1>A little surprise<br><em>for my love</em></h1>
+        <p>I made something just for you. Ready?</p>
+        <button class="button button-gold" id="openGift">Open your gift <span>♡</span></button>
+        <div class="tiny-note">Made with love, just for you</div>
+      </div>
+    </section>
+
+    <section class="site-content" id="siteContent" aria-hidden="true">
+      <header class="topbar">
+        <a class="brand" href="#home">JIHAN &amp; NIVA <span>♡</span></a>
+        <button class="music-button" id="musicToggle" aria-pressed="false">
+          <span class="music-dot"></span><span id="musicLabel">Play our song</span> ♪
+        </button>
+      </header>
+
+      <section class="hero section" id="home">
+        <div class="hero-copy">
+          <div class="eyebrow">365 NEW DAYS • ONE CONSTANT LOVE</div>
+          <h1>Happy New Year,<br><em>my beautiful love.</em></h1>
+          <p class="hero-line">Every year feels brighter, knowing I get to share it with you.</p>
+          <a class="button button-outline" href="#letter">Read your letter <span>↓</span></a>
+        </div>
+        <div class="hero-art" aria-label="Decorative golden heart">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="heart-glow">♥</div>
+          <div class="hero-caption">MY FAVOURITE<br>PLACE IS WITH YOU</div>
+        </div>
+        <div class="scroll-hint">SCROLL TO OUR LITTLE WORLD <span>↓</span></div>
+      </section>
+
+      <section class="countdown section">
+        <div class="eyebrow">THE FIRST MOMENTS OF 2027</div>
+        <h2>Another year, <em>together.</em></h2>
+        <div class="timer" id="countdown" aria-live="polite">
+          <div><strong id="days">00</strong><span>Days</span></div>
+          <div><strong id="hours">00</strong><span>Hours</span></div>
+          <div><strong id="minutes">00</strong><span>Minutes</span></div>
+          <div><strong id="seconds">00</strong><span>Seconds</span></div>
+        </div>
+        <p class="muted" id="countdownMessage">Counting down to a beautiful new beginning.</p>
+      </section>
+
+      <section class="memories section" id="memories">
+        <div class="section-heading">
+          <div class="eyebrow">LITTLE MOMENTS, FOREVER TREASURED</div>
+          <h2>Our <em>memories.</em></h2>
+          <p>Some moments deserve to be kept close, always.</p>
+        </div>
+        <div class="gallery">
+          <figure class="photo photo-tall">
+            <img src="assets/photo-1.jpg" alt="Our favourite memory 1" onerror="this.parentElement.classList.add('missing')">
+            <figcaption>That unforgettable day</figcaption>
+          </figure>
+          <figure class="photo">
+            <img src="assets/photo-2.jpg" alt="Our favourite memory 2" onerror="this.parentElement.classList.add('missing')">
+            <figcaption>Your beautiful smile</figcaption>
+          </figure>
+          <figure class="photo">
+            <img src="assets/photo-3.jpg" alt="Our favourite memory 3" onerror="this.parentElement.classList.add('missing')">
+            <figcaption>Just us, being us</figcaption>
+          </figure>
+          <figure class="photo photo-wide">
+            <img src="assets/photo-4.jpg" alt="Our favourite memory 4" onerror="this.parentElement.classList.add('missing')">
+            <figcaption>A moment I wish I could relive</figcaption>
+          </figure>
+        </div>
+        <p class="gallery-tip">Replace the four sample filenames in the <strong>assets</strong> folder with your own photos.</p>
+      </section>
+
+      <section class="letter-section section" id="letter">
+        <div class="letter-card">
+          <div class="letter-top">✧ &nbsp; A LETTER FOR YOU &nbsp; ✧</div>
+          <h2>To my Niva, <em>my forever favourite,</em></h2>
+          <p>As 2027 begins, I just want you to know how grateful I am to have you in my life. Thank you for the little things, the laughter, the comfort, and all the moments that become special simply because they are with you.</p>
+          <p>I cannot promise that every day will be perfect, but I can promise to keep choosing you, cheering for you, listening to you, and finding new reasons to make you smile.</p>
+          <p>May this year bring you peace, good health, beautiful surprises, and every happiness your heart deserves. Whatever this year holds, I hope we face it hand in hand.</p>
+          <p class="signature">All my love, always. <span>♥</span></p>
+          <div class="letter-footer">HAPPY NEW YEAR 2027</div>
+        </div>
+      </section>
+
+      <section class="promises section">
+        <div class="eyebrow">MY WISHES FOR US</div>
+        <h2>In 2027, let's…</h2>
+        <div class="promise-grid">
+          <div class="promise"><span>01</span><h3>Laugh more</h3><p>Collect little reasons to smile every day.</p></div>
+          <div class="promise"><span>02</span><h3>Dream bigger</h3><p>Support each other through every new goal.</p></div>
+          <div class="promise"><span>03</span><h3>Make memories</h3><p>Turn ordinary days into our favourite stories.</p></div>
+        </div>
+      </section>
+
+      <section class="finale section">
+        <div class="eyebrow">ONE LAST THING…</div>
+        <h2>My favourite part of every year<br><em>will always be you.</em></h2>
+        <button class="button button-gold" id="finalSurprise">Send a little more love ♥</button>
+        <p class="final-message" id="finalMessage" aria-live="polite"></p>
+      </section>
+
+      <footer>MADE WITH <span>♥</span> BY JIHAN, FOR NIVA · 2027</footer>
+    </section>
+  </main>
+
+  <audio id="bgMusic" loop preload="none">
+    <source src="assets/our-song.mp3" type="audio/mpeg">
+  </audio>
+  <script src="script.js"></script>
+</body>
+</html>
